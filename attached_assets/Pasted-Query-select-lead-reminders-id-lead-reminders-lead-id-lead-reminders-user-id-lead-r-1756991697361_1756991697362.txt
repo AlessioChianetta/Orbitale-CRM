@@ -1,0 +1,107 @@
+Query: select "lead_reminders"."id", "lead_reminders"."lead_id", "lead_reminders"."user_id", "lead_reminders"."title", "lead_reminders"."description", "lead_reminders"."reminder_date", "lead_reminders"."reminder_time", "lead_reminders"."priority", "lead_reminders"."status", "lead_reminders"."reminder_type", "lead_reminders"."snooze_until", "lead_reminders"."completed_at", "lead_reminders"."created_at", "lead_reminders"."updated_at", "leads"."name" from "lead_reminders" inner join "leads" on "lead_reminders"."lead_id" = "leads"."id" where ("lead_reminders"."user_id" = $1 and "lead_reminders"."status" = $2 and ("lead_reminders"."reminder_date" <= $3 or "lead_reminders"."snooze_until" is null or "lead_reminders"."snooze_until" <= $4)) order by "lead_reminders"."reminder_date", "lead_reminders"."priority" -- params: [1, "active", "2025-09-04T13:11:28.604Z", "2025-09-04T13:11:28.604Z"]
+[DB] Nuova connessione al database (pg) stabilita dal pool.
+1:11:29 PM [express] GET /api/reminders/active 304 in 703ms :: []
+Query: select "lead_reminders"."id", "lead_reminders"."lead_id", "lead_reminders"."user_id", "lead_reminders"."title", "lead_reminders"."description", "lead_reminders"."reminder_date", "lead_reminders"."reminder_time", "lead_reminders"."priority", "lead_reminders"."status", "lead_reminders"."reminder_type", "lead_reminders"."snooze_until", "lead_reminders"."completed_at", "lead_reminders"."created_at", "lead_reminders"."updated_at", "leads"."name" from "lead_reminders" inner join "leads" on "lead_reminders"."lead_id" = "leads"."id" where ("lead_reminders"."user_id" = $1 and "lead_reminders"."status" = $2 and ("lead_reminders"."reminder_date" <= $3 or "lead_reminders"."snooze_until" is null or "lead_reminders"."snooze_until" <= $4)) order by "lead_reminders"."reminder_date", "lead_reminders"."priority" -- params: [1, "active", "2025-09-04T13:11:59.515Z", "2025-09-04T13:11:59.515Z"]
+[DB] Nuova connessione al database (pg) stabilita dal pool.
+1:12:00 PM [express] GET /api/reminders/active 304 in 711ms :: []
+Query: select "lead_reminders"."id", "lead_reminders"."lead_id", "lead_reminders"."user_id", "lead_reminders"."title", "lead_reminders"."description", "lead_reminders"."reminder_date", "lead_reminders"."reminder_time", "lead_reminders"."priority", "lead_reminders"."status", "lead_reminders"."reminder_type", "lead_reminders"."snooze_until", "lead_reminders"."completed_at", "lead_reminders"."created_at", "lead_reminders"."updated_at", "leads"."name" from "lead_reminders" inner join "leads" on "lead_reminders"."lead_id" = "leads"."id" where ("lead_reminders"."user_id" = $1 and "lead_reminders"."status" = $2 and ("lead_reminders"."reminder_date" <= $3 or "lead_reminders"."snooze_until" is null or "lead_reminders"."snooze_until" <= $4)) order by "lead_reminders"."reminder_date", "lead_reminders"."priority" -- params: [1, "active", "2025-09-04T13:12:30.432Z", "2025-09-04T13:12:30.432Z"]
+[DB] Nuova connessione al database (pg) stabilita dal pool.
+1:12:31 PM [express] GET /api/reminders/active 304 in 734ms :: []
+Query: select "id", "name", "business_name", "phone", "email", "website", "address", "instagram", "facebook", "category", "review", "marketing", "questionnaire_data", "created_at" from "leads" where "leads"."id" = $1 -- params: [944]
+[DB] Nuova connessione al database (pg) stabilita dal pool.
+Query: select "id", "lead_id", "type", "content", "call_answered", "appointment_booked", "opportunity_status", "scheduled_date", "completed_date", "priority", "created_at", "updated_at" from "lead_notes" where "lead_notes"."lead_id" = $1 order by "lead_notes"."created_at" -- params: [944]
+1:12:47 PM [express] GET /api/leads/944 200 in 856ms :: {"id":944,"name":"Mayflower","business_name"…
+Query: select "lead_reminders"."id", "lead_reminders"."lead_id", "lead_reminders"."user_id", "lead_reminders"."title", "lead_reminders"."description", "lead_reminders"."reminder_date", "lead_reminders"."reminder_time", "lead_reminders"."priority", "lead_reminders"."status", "lead_reminders"."reminder_type", "lead_reminders"."snooze_until", "lead_reminders"."completed_at", "lead_reminders"."created_at", "lead_reminders"."updated_at", "leads"."name" from "lead_reminders" inner join "leads" on "lead_reminders"."lead_id" = "leads"."id" where ("lead_reminders"."user_id" = $1 and "lead_reminders"."status" = $2 and ("lead_reminders"."reminder_date" <= $3 or "lead_reminders"."snooze_until" is null or "lead_reminders"."snooze_until" <= $4)) order by "lead_reminders"."reminder_date", "lead_reminders"."priority" -- params: [1, "active", "2025-09-04T13:12:55.033Z", "2025-09-04T13:12:55.033Z"]
+1:12:55 PM [express] GET /api/reminders/active 304 in 145ms :: []
+Query: select "id", "lead_id", "user_id", "title", "description", "reminder_date", "reminder_time", "priority", "status", "reminder_type", "snooze_until", "completed_at", "created_at", "updated_at" from "lead_reminders" where "lead_reminders"."lead_id" = $1 order by "lead_reminders"."reminder_date" -- params: [944]
+[DB] Nuova connessione al database (pg) stabilita dal pool.
+1:13:11 PM [express] GET /api/reminders 200 in 724ms :: []
+Query: select "id", "user_id", "name", "description", "filters", "is_default", "created_at", "updated_at" from "custom_views" where ("custom_views"."id" = $1 and "custom_views"."user_id" = $2) limit $3 -- params: [22, 1, 1]
+🔍 Loading leads for view: non preso appuntamento
+Applying simplified filters: { marketing: 'facebook', appointmentStatus: 'none' }
+Query: select "id", "name", "business_name", "phone", "email", "website", "address", "instagram", "facebook", "category", "review", "marketing", "questionnaire_data", "created_at" from "leads" order by "leads"."created_at"
+Simplified filters applied. Found 49 leads.
+⚡ View leads loaded in 721ms - Found 49 leads
+1:13:16 PM [express] GET /api/custom-views/22/leads 200 in 868ms :: [{"id":1198,"name":"fabiomanzi25…
+Query: select "id", "user_id", "name", "description", "filters", "is_default", "created_at", "updated_at" from "custom_views" where ("custom_views"."id" = $1 and "custom_views"."user_id" = $2) limit $3 -- params: [27, 1, 1]
+🔍 Loading leads for view: Marketing secondo step
+Applying simplified filters: { dateValue: '2025-08-31', marketing: 'Facebook', dateFilter: 'after' }
+Query: select "id", "name", "business_name", "phone", "email", "website", "address", "instagram", "facebook", "category", "review", "marketing", "questionnaire_data", "created_at" from "leads" order by "leads"."created_at"
+Applying advanced date filter: after with date: 2025-08-31
+Simplified filters applied. Found 20 leads.
+⚡ View leads loaded in 435ms - Found 20 leads
+1:13:17 PM [express] GET /api/custom-views/27/leads 304 in 581ms :: [{"id":1247,"name":"Gianluca Per…
+Query: select "lead_reminders"."id", "lead_reminders"."lead_id", "lead_reminders"."user_id", "lead_reminders"."title", "lead_reminders"."description", "lead_reminders"."reminder_date", "lead_reminders"."reminder_time", "lead_reminders"."priority", "lead_reminders"."status", "lead_reminders"."reminder_type", "lead_reminders"."snooze_until", "lead_reminders"."completed_at", "lead_reminders"."created_at", "lead_reminders"."updated_at", "leads"."name" from "lead_reminders" inner join "leads" on "lead_reminders"."lead_id" = "leads"."id" where ("lead_reminders"."user_id" = $1 and "lead_reminders"."status" = $2 and ("lead_reminders"."reminder_date" <= $3 or "lead_reminders"."snooze_until" is null or "lead_reminders"."snooze_until" <= $4)) order by "lead_reminders"."reminder_date", "lead_reminders"."priority" -- params: [1, "active", "2025-09-04T13:13:25.386Z", "2025-09-04T13:13:25.386Z"]
+1:13:25 PM [express] GET /api/reminders/active 304 in 147ms :: []
+Query: select "lead_reminders"."id", "lead_reminders"."lead_id", "lead_reminders"."user_id", "lead_reminders"."title", "lead_reminders"."description", "lead_reminders"."reminder_date", "lead_reminders"."reminder_time", "lead_reminders"."priority", "lead_reminders"."status", "lead_reminders"."reminder_type", "lead_reminders"."snooze_until", "lead_reminders"."completed_at", "lead_reminders"."created_at", "lead_reminders"."updated_at", "leads"."name" from "lead_reminders" inner join "leads" on "lead_reminders"."lead_id" = "leads"."id" where ("lead_reminders"."user_id" = $1 and "lead_reminders"."status" = $2 and ("lead_reminders"."reminder_date" <= $3 or "lead_reminders"."snooze_until" is null or "lead_reminders"."snooze_until" <= $4)) order by "lead_reminders"."reminder_date", "lead_reminders"."priority" -- params: [1, "active", "2025-09-04T13:13:55.736Z", "2025-09-04T13:13:55.736Z"]
+[DB] Nuova connessione al database (pg) stabilita dal pool.
+1:13:56 PM [express] GET /api/reminders/active 304 in 727ms :: []
+Query: select "id", "name", "business_name", "phone", "email", "website", "address", "instagram", "facebook", "category", "review", "marketing", "questionnaire_data", "created_at" from "leads" where "leads"."id" = $1 -- params: [1251]
+[DB] Nuova connessione al database (pg) stabilita dal pool.
+Query: select "id", "lead_id", "type", "content", "call_answered", "appointment_booked", "opportunity_status", "scheduled_date", "completed_date", "priority", "created_at", "updated_at" from "lead_notes" where "lead_notes"."lead_id" = $1 order by "lead_notes"."created_at" -- params: [1251]
+1:14:13 PM [express] GET /api/leads/1251 200 in 896ms :: {"id":1251,"name":"Manuciao","business_name…
+Query: select "id", "lead_id", "user_id", "title", "description", "reminder_date", "reminder_time", "priority", "status", "reminder_type", "snooze_until", "completed_at", "created_at", "updated_at" from "lead_reminders" where "lead_reminders"."lead_id" = $1 order by "lead_reminders"."reminder_date" -- params: [1251]
+1:14:17 PM [express] GET /api/reminders 200 in 146ms :: []
+Query: select "lead_reminders"."id", "lead_reminders"."lead_id", "lead_reminders"."user_id", "lead_reminders"."title", "lead_reminders"."description", "lead_reminders"."reminder_date", "lead_reminders"."reminder_time", "lead_reminders"."priority", "lead_reminders"."status", "lead_reminders"."reminder_type", "lead_reminders"."snooze_until", "lead_reminders"."completed_at", "lead_reminders"."created_at", "lead_reminders"."updated_at", "leads"."name" from "lead_reminders" inner join "leads" on "lead_reminders"."lead_id" = "leads"."id" where ("lead_reminders"."user_id" = $1 and "lead_reminders"."status" = $2 and ("lead_reminders"."reminder_date" <= $3 or "lead_reminders"."snooze_until" is null or "lead_reminders"."snooze_until" <= $4)) order by "lead_reminders"."reminder_date", "lead_reminders"."priority" -- params: [1, "active", "2025-09-04T13:14:26.665Z", "2025-09-04T13:14:26.665Z"]
+1:14:26 PM [express] GET /api/reminders/active 304 in 144ms :: []
+Query: select "id", "lead_id", "user_id", "title", "description", "reminder_date", "reminder_time", "priority", "status", "reminder_type", "snooze_until", "completed_at", "created_at", "updated_at" from "lead_reminders" where "lead_reminders"."lead_id" = $1 order by "lead_reminders"."reminder_date" -- params: [1251]
+[DB] Nuova connessione al database (pg) stabilita dal pool.
+1:14:48 PM [express] GET /api/reminders 304 in 705ms :: []
+Query: select "lead_reminders"."id", "lead_reminders"."lead_id", "lead_reminders"."user_id", "lead_reminders"."title", "lead_reminders"."description", "lead_reminders"."reminder_date", "lead_reminders"."reminder_time", "lead_reminders"."priority", "lead_reminders"."status", "lead_reminders"."reminder_type", "lead_reminders"."snooze_until", "lead_reminders"."completed_at", "lead_reminders"."created_at", "lead_reminders"."updated_at", "leads"."name" from "lead_reminders" inner join "leads" on "lead_reminders"."lead_id" = "leads"."id" where ("lead_reminders"."user_id" = $1 and "lead_reminders"."status" = $2 and ("lead_reminders"."reminder_date" <= $3 or "lead_reminders"."snooze_until" is null or "lead_reminders"."snooze_until" <= $4)) order by "lead_reminders"."reminder_date", "lead_reminders"."priority" -- params: [1, "active", "2025-09-04T13:14:57.007Z", "2025-09-04T13:14:57.007Z"]
+1:14:57 PM [express] GET /api/reminders/active 304 in 143ms :: []
+Error creating reminder: TypeError: value.toISOString is not a function
+    at PgTimestamp.mapToDriverValue (/home/runner/workspace/node_modules/src/pg-core/columns/timestamp.ts:66:16)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:223:69)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:170:17)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:174:17)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:124:23)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at SQL.toQuery (/home/runner/workspace/node_modules/src/sql/sql.ts:123:17)
+    at PgDialect.sqlToQuery (/home/runner/workspace/node_modules/src/pg-core/dialect.ts:591:14)
+    at <anonymous> (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:405:19)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at QueryPromise._prepare (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:400:17)
+    at <anonymous> (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:422:16)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at QueryPromise.execute (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:421:17)
+    at QueryPromise.then (/home/runner/workspace/node_modules/src/query-promise.ts:31:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+Error creating reminder: TypeError: value.toISOString is not a function
+    at PgTimestamp.mapToDriverValue (/home/runner/workspace/node_modules/src/pg-core/columns/timestamp.ts:66:16)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:223:69)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:170:17)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:174:17)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:124:23)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at SQL.toQuery (/home/runner/workspace/node_modules/src/sql/sql.ts:123:17)
+    at PgDialect.sqlToQuery (/home/runner/workspace/node_modules/src/pg-core/dialect.ts:591:14)
+    at <anonymous> (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:405:19)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at QueryPromise._prepare (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:400:17)
+    at <anonymous> (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:422:16)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at QueryPromise.execute (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:421:17)
+    at QueryPromise.then (/home/runner/workspace/node_modules/src/query-promise.ts:31:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+1:14:57 PM [express] POST /api/reminders 500 in 23ms :: {"error":"Failed to create reminder"}
+Query: select "id", "lead_id", "user_id", "title", "description", "reminder_date", "reminder_time", "priority", "status", "reminder_type", "snooze_until", "completed_at", "created_at", "updated_at" from "lead_reminders" where "lead_reminders"."lead_id" = $1 order by "lead_reminders"."reminder_date" -- params: [1251]
+Query: select "lead_reminders"."id", "lead_reminders"."lead_id", "lead_reminders"."user_id", "lead_reminders"."title", "lead_reminders"."description", "lead_reminders"."reminder_date", "lead_reminders"."reminder_time", "lead_reminders"."priority", "lead_reminders"."status", "lead_reminders"."reminder_type", "lead_reminders"."snooze_until", "lead_reminders"."completed_at", "lead_reminders"."created_at", "lead_reminders"."updated_at", "leads"."name" from "lead_reminders" inner join "leads" on "lead_reminders"."lead_id" = "leads"."id" where ("lead_reminders"."user_id" = $1 and "lead_reminders"."status" = $2 and ("lead_reminders"."reminder_date" <= $3 or "lead_reminders"."snooze_until" is null or "lead_reminders"."snooze_until" <= $4)) order by "lead_reminders"."reminder_date", "lead_reminders"."priority" -- params: [1, "active", "2025-09-04T13:14:58.019Z", "2025-09-04T13:14:58.019Z"]
+1:14:58 PM [express] GET /api/reminders 304 in 144ms :: []
+[DB] Nuova connessione al database (pg) stabilita dal pool.
+1:14:58 PM [express] GET /api/reminders/active 304 in 723ms :: []
+Query: select "id", "lead_id", "user_id", "title", "description", "reminder_date", "reminder_time", "priority", "status", "reminder_type", "snooze_until", "completed_at", "created_at", "updated_at" from "lead_reminders" where "lead_reminders"."lead_id" = $1 order by "lead_reminders"."reminder_date" -- params: [1251]
+1:15:04 PM [express] GET /api/reminders 304 in 143ms :: []
+Query: select "lead_reminders"."id", "lead_reminders"."lead_id", "lead_reminders"."user_id", "lead_reminders"."title", "lead_reminders"."description", "lead_reminders"."reminder_date", "lead_reminders"."reminder_time", "lead_reminders"."priority", "lead_reminders"."status", "lead_reminders"."reminder_type", "lead_reminders"."snooze_until", "lead_reminders"."completed_at", "lead_reminders"."created_at", "lead_reminders"."updated_at", "leads"."name" from "lead_reminders" inner join "leads" on "lead_reminders"."lead_id" = "leads"."id" where ("lead_reminders"."user_id" = $1 and "lead_reminders"."status" = $2 and ("lead_reminders"."reminder_date" <= $3 or "lead_reminders"."snooze_until" is null or "lead_reminders"."snooze_until" <= $4)) order by "lead_reminders"."reminder_date", "lead_reminders"."priority" -- params: [1, "active", "2025-09-04T13:15:07.060Z", "2025-09-04T13:15:07.060Z"]
+1:15:07 PM [express] GET /api/reminders/active 304 in 145ms :: []

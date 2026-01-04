@@ -1,0 +1,188 @@
+1. Titolo del Progetto
+Software di Sales Tracking e Proiezione Finanziaria
+
+2. Obiettivo Principale del Software
+Creare un'applicazione intuitiva che permetta ai venditori di tracciare le proprie attività di vendita giornaliere, analizzare le performance attraverso metriche chiave calcolate automaticamente, impostare obiettivi giornalieri, visualizzare proiezioni finanziarie basate sui dati inseriti e pianificare le attività necessarie per raggiungere target economici specifici.
+
+3. Moduli e Funzionalità Principali
+Modulo 1: Inserimento Attività di Vendita Giornaliere
+Questa sezione permette all'utente di inserire i dati relativi alle proprie attività quotidiane.
+
+Campi da Inserire (Input Utente):
+
+data_attivita: Data dell'attività (formato data selezionabile).
+
+nome_commerciale: Nome del venditore/commerciale (testo).
+
+numero_chiamate_effettuate: Numero totale di chiamate fatte.
+
+numero_risposte_ottenute: Numero di chiamate a cui si è ricevuta una risposta/contatto stabilito.
+
+numero_lead_contattati: Numero di lead unici contattati durante la giornata.
+
+appuntamenti_fissati_oggi: Numero di nuovi appuntamenti fissati oggi.
+
+appuntamenti_previsti_per_oggi: Numero di appuntamenti schedulati per la data odierna.
+
+appuntamenti_completati_oggi: Numero di appuntamenti previsti per oggi che sono stati effettivamente tenuti.
+
+appuntamenti_riprogrammati_oggi: Numero di appuntamenti previsti per oggi che sono stati riprogrammati.
+
+demo_fissate_oggi: Numero di nuove demo fissate oggi.
+
+demo_previste_per_oggi: Numero di demo schedulate per la data odierna.
+
+demo_completate_oggi: Numero di demo previste per oggi che sono state effettivamente tenute.
+
+demo_riprogrammate_oggi: Numero di demo previste per oggi che sono state riprogrammate.
+
+chiusure_effettuate_oggi: Numero di vendite/contratti chiusi oggi.
+
+valore_totale_chiusure_oggi: Valore economico totale (€) delle chiusure odierne.
+
+minuti_totali_in_chiamata_oggi: Tempo totale (in minuti) speso in chiamate oggi.
+
+Metriche Calcolate Automaticamente (da visualizzare dopo l'inserimento):
+
+tasso_risposta_chiamate_perc: (numero_risposte_ottenute / numero_chiamate_effettuate) * 100 (se numero_chiamate_effettuate > 0).
+
+tasso_conversione_lead_appuntamento_perc: (appuntamenti_fissati_oggi / numero_lead_contattati) * 100 (se numero_lead_contattati > 0).
+
+tasso_presentazione_appuntamenti_perc (Show Rate Appuntamenti): (appuntamenti_completati_oggi / appuntamenti_previsti_per_oggi) * 100 (se appuntamenti_previsti_per_oggi > 0).
+
+tasso_presentazione_demo_perc (Show Rate Demo): (demo_completate_oggi / demo_previste_per_oggi) * 100 (se demo_previste_per_oggi > 0).
+
+tasso_conversione_chiamata_appuntamento_perc: (appuntamenti_fissati_oggi / numero_chiamate_effettuate) * 100 (se numero_chiamate_effettuate > 0).
+
+tasso_conversione_appuntamento_demo_perc: (demo_fissate_oggi / appuntamenti_completati_oggi) * 100 (se appuntamenti_completati_oggi > 0, considerando demo fissate da appuntamenti completati).
+
+tasso_chiusura_demo_perc (Close Rate): (chiusure_effettuate_oggi / demo_completate_oggi) * 100 (se demo_completate_oggi > 0).
+
+valore_medio_chiusura_attuale: (valore_totale_chiusure_oggi / chiusure_effettuate_oggi) (se chiusure_effettuate_oggi > 0).
+
+Modulo 2: 🎯 Obiettivi Giornalieri
+Questa sezione permette all'utente di impostare target giornalieri e monitorare i progressi.
+
+Impostazione Obiettivi: L'utente può definire target per:
+
+Obiettivo Chiamate da Effettuare
+
+Obiettivo Appuntamenti da Fissare
+
+Obiettivo Demo da Fissare
+
+Obiettivo Chiusure da Effettuare
+
+Obiettivo Valore Chiusure (€)
+
+Visualizzazione Progressi: Mostrare i dati inseriti per la giornata corrente a confronto con gli obiettivi impostati (es. barre di progresso).
+
+Modulo 3: 📈 Visualizza Proiezioni Finanziarie
+Questa sezione calcola i guadagni potenziali basati sulle attività pianificate e sui tassi di conversione.
+
+Input Utente per Proiezioni:
+
+numero_chiamate_pianificate_periodo: Es. chiamate da effettuare in una settimana/mese.
+
+valore_medio_chiusura_proiezione: Valore medio atteso per singola chiusura (€).
+
+Configurazione Tassi di Conversione per Proiezioni:
+L'utente deve poter scegliere come determinare i tassi di conversione da usare nelle proiezioni:
+
+📊 Usa i miei dati storici aggregati (raccomandato):
+
+Il sistema calcola automaticamente i seguenti tassi medi basandosi su tutti i dati storici inseriti dall'utente nel tempo:
+
+tasso_risposta_chiamate_medio_storico_perc
+
+tasso_conversione_lead_appuntamento_medio_storico_perc
+
+tasso_presentazione_appuntamenti_medio_storico_perc
+
+tasso_presentazione_demo_medio_storico_perc
+
+tasso_conversione_chiamata_appuntamento_medio_storico_perc
+
+tasso_conversione_appuntamento_demo_medio_storico_perc
+
+tasso_chiusura_demo_medio_storico_perc
+
+Il sistema usa anche il valore_medio_chiusura_storico calcolato da tutti i dati.
+
+✏️ Inserisci tassi personalizzati:
+
+L'utente inserisce manualmente ciascuno dei tassi di conversione elencati sopra e il valore_medio_chiusura_proiezione.
+
+Calcolo e Visualizzazione Guadagni Potenziali:
+Basandosi sulle attività pianificate, sul valore medio di chiusura e sui tassi di conversione (storici o personalizzati), il sistema calcola:
+
+Appuntamenti Fissati Stimati
+
+Appuntamenti Completati Stimati
+
+Demo Fissate Stimate
+
+Demo Completate Stimate
+
+Chiusure Stimate
+
+💰 Guadagno Potenziale: Chiusure Stimate * valore_medio_chiusura_proiezione
+
+Output Proiezioni:
+
+💰 Guadagno Settimanale Potenziale: €X.XXX
+
+📅 Guadagno Mensile Potenziale: €X.XXX (calcolato estrapolando i dati settimanali o basato su input mensili)
+
+📊 Guadagno Annuale Potenziale: €XX.XXX (calcolato estrapolando i dati mensili)
+
+📈 Dettagli delle Proiezioni:
+Fornire una visualizzazione tabellare o grafica che mostri i calcoli intermedi (n. appuntamenti stimati, n. demo stimate, n. chiusure stimate) per i periodi settimanale, mensile, annuale.
+
+Modulo 4: 🎯 Pianificazione per Raggiungere Obiettivi Economici
+Questa sezione aiuta l'utente a calcolare quante attività sono necessarie per raggiungere un target economico.
+
+Input Utente per Pianificazione:
+
+obiettivo_guadagno_desiderato: Target economico (€).
+
+periodo_obiettivo: Selezionare se il target è Settimanale, Mensile, Annuale.
+
+L'utente sceglie se usare i tassi di conversione storici aggregati o inserire tassi personalizzati (come nel Modulo 3).
+
+L'utente inserisce il valore_medio_chiusura_atteso se non si usano dati storici.
+
+Calcolo Attività Necessarie (Output):
+Il sistema calcola a ritroso, partendo dall'obiettivo di guadagno:
+
+Numero Chiusure Necessarie = obiettivo_guadagno_desiderato / valore_medio_chiusura_atteso
+
+Numero Demo Completate Necessarie = Numero Chiusure Necessarie / tasso_chiusura_demo_perc
+
+Numero Demo da Fissare Necessarie = Numero Demo Completate Necessarie / tasso_presentazione_demo_perc
+
+Numero Appuntamenti Completati Necessari = Numero Demo da Fissare Necessarie / tasso_conversione_appuntamento_demo_perc
+
+Numero Appuntamenti da Fissare Necessari = Numero Appuntamenti Completati Necessari / tasso_presentazione_appuntamenti_perc
+
+Numero Lead da Contattare Necessari = Numero Appuntamenti da Fissare Necessari / tasso_conversione_lead_appuntamento_perc
+OPPURE
+Numero Chiamate da Effettuare Necessarie = Numero Appuntamenti da Fissare Necessari / tasso_conversione_chiamata_appuntamento_perc (a seconda di quale metrica di partenza si preferisce enfatizzare).
+
+Visualizzazione Risultati Pianificazione:
+Mostrare chiaramente il numero di chiamate, lead da contattare, appuntamenti da fissare/completare, demo da fissare/completare necessari per raggiungere l'obiettivo nel periodo selezionato.
+
+4. Requisiti Generali
+Interfaccia Utente (UI): Moderna, pulita, intuitiva e facile da usare. Utilizzo di grafici e visualizzazioni chiare per dati e proiezioni.
+
+User Experience (UX): Flusso di lavoro logico, messaggi di errore chiari, feedback all'utente.
+
+Data Storage:
+
+server
+
+Responsività: Il design dovrebbe adattarsi a diverse dimensioni di schermo (desktop, tablet).
+
+Esportazione Dati: Possibilità di esportare i dati inseriti e i report (es. in CSV o PDF).
+
+Dashboard Riepilogativa: Una pagina principale che mostri un riepilogo delle performance recenti, obiettivi giornalieri e 
